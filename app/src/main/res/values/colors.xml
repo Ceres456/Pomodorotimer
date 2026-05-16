@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Primary -->
+    <color name="primary_purple">#5C5CE0</color>
+    <color name="mint_green">#3DBE8A</color>
+    <color name="mint_green_bg">#E0F5EC</color>
+    <color name="gray_button">#BDBDBD</color>
+
+    <!-- Light theme -->
+    <color name="surface_light">#F0F0F0</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#888888</color>
+
+    <!-- Dark theme -->
+    <color name="bg_dark">#1A1A2E</color>
+    <color name="surface_dark">#25253D</color>
+    <color name="text_secondary_dark">#AAAACC</color>
+</resources>

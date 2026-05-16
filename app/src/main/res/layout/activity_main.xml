@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="뽀모도로 타이머"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginTop="70dp"/>
+
+    <LinearLayout
+        android:id="@+id/cardSubject"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/surface_light"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tvSubjectLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="과목 선택"
+            android:textSize="13sp"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="12dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMath"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="수학"
+                android:textSize="14sp"
+                android:layout_marginEnd="8dp"
+                app:cornerRadius="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEnglish"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="영어"
+                android:textSize="14sp"
+                android:layout_marginEnd="8dp"
+                app:cornerRadius="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMajor"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="전공"
+                android:textSize="14sp"
+                app:cornerRadius="8dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/timerCircle"
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="28dp"
+        android:layout_marginBottom="28dp"
+        android:background="@drawable/circle_timer_focus">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/tvTimerMode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="focus"
+                android:textSize="14sp"
+                android:textColor="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/tvTimer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="25:00"
+                android:textSize="40sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary_purple" />
+
+            <TextView
+                android:id="@+id/tvRound"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1회차"
+                android:textSize="13sp"
+                android:textColor="@color/text_secondary" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutNormalButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp">
+
+        <Button
+            android:id="@+id/btnStart"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1.5"
+            android:text="시작"
+            android:textSize="16sp"
+            app:cornerRadius="10dp"
+            app:backgroundTint="@color/primary_purple"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/btnReset"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="초기화"
+            android:textSize="14sp"
+            app:cornerRadius="10dp"
+            app:backgroundTint="@color/gray_button"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/btnBreak"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="휴식"
+            android:textSize="14sp"
+            app:cornerRadius="10dp"
+            app:backgroundTint="@color/mint_green_bg"
+            android:textColor="@color/mint_green" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutBreakButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        android:layout_marginBottom="12dp">
+
+        <Button
+            android:id="@+id/btnResume"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1.5"
+            android:text="공부 재개"
+            android:textSize="16sp"
+            app:cornerRadius="10dp"
+            app:backgroundTint="@color/mint_green"
+            android:layout_marginEnd="8dp" />
+
+        <!-- ✅ 수정 -->
+        <Button
+            android:id="@+id/btnResetBreak"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="초기화"
+            android:textSize="14sp"
+            app:cornerRadius="10dp"
+            app:backgroundTint="@color/gray_button" />
+    </LinearLayout>
+
+    <!-- 집중 모드 카드 -->
+    <LinearLayout
+        android:id="@+id/cardFocusMode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical"
+        android:background="@color/surface_light"
+        android:layout_marginBottom="10dp">
+
+        <TextView
+            android:id="@+id/tvFocusLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="집중 모드"
+            android:textSize="15sp"
+            android:textColor="@color/text_primary" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchFocusMode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+    </LinearLayout>
+
+    <!-- 이번 세션 시간 카드 -->
+    <LinearLayout
+        android:id="@+id/cardSessionTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical"
+        android:background="@color/surface_light"
+        android:layout_marginBottom="32dp">
+
+        <TextView
+            android:id="@+id/tvSessionLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="이번 세션 시간"
+            android:textSize="15sp"
+            android:textColor="@color/text_primary" />
+
+        <TextView
+            android:id="@+id/tvSessionTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00"
+            android:textSize="18sp"
+            android:textColor="@color/primary_purple" />
+
+    </LinearLayout>
+
+    <!-- 세션 종료 버튼 -->
+    <Button
+        android:id="@+id/btnEndSession"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="세션 종료 → 결과보기"
+        android:textSize="15sp"
+        app:cornerRadius="12dp"
+        app:backgroundTint="@color/surface_light"
+        android:textColor="@color/primary_purple" />
+
+</LinearLayout>
